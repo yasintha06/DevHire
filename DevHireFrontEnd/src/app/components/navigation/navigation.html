@@ -1,0 +1,39 @@
+<nav class="devhire-nav">
+  <div class="nav-container">
+    <a class="brand" routerLink="/">DEV<span class="glow-emerald">HIRE</span></a>
+    
+    <div class="nav-links d-none d-md-flex">
+      <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active">
+        <i class="bi bi-house-door me-1"></i> Home
+      </a>
+      <a routerLink="/jobs" routerLinkActive="active">
+        <i class="bi bi-briefcase me-1"></i> Browse Jobs
+      </a>
+      <a *ngIf="!isAdmin && ((auth.isAuthenticated$ | async) || isManualLoggedIn)" routerLink="/my-applications" routerLinkActive="active">
+        <i class="bi bi-list-check me-1"></i> My Applications
+      </a>
+      <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active">
+        <i class="bi bi-shield-lock me-1"></i> Staff Hub
+      </a>
+    </div>
+
+    <div class="auth-section">
+      <ng-container *ngIf="(auth.isAuthenticated$ | async) || isManualLoggedIn; else loggedOut">
+        <div class="nav-user-profile">
+          <div class="user-info">
+            <span class="welcome-label">Welcome back,</span>
+            <span class="username-display">{{ getUsername(auth.user$ | async) }}</span>
+          </div>
+          <button class="btn-logout-modern" (click)="onLogout()" title="Sign Out">
+            <i class="bi bi-power"></i>
+          </button>
+        </div>
+      </ng-container>
+
+      <ng-template #loggedOut>
+        <button class="btn-glass-nav" routerLink="/register">Sign Up</button>
+        <button class="btn-emerald-nav" routerLink="/login">Log in</button>
+      </ng-template>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,270 @@
+<div class="dashboard-wrapper">
+  <div class="container py-5 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      <div>
+        <h2 class="display-5 fw-bold text-white m-0">Recruiter <span class="text-emerald">Hub</span></h2>
+        <p class="text-secondary mt-2">Live analytics and vacancy management.</p>
+      </div>
+
+      <div class="d-flex gap-3 align-items-center">
+        <div class="search-glass-container" style="min-width: 400px;">
+          <div class="position-relative">
+            <i class="bi bi-search position-absolute search-icon"></i>
+            <input type="text" 
+              class="form-control glass-input" 
+              [(ngModel)]="searchQuery" 
+              placeholder="Search by role, location, or ID...">
+          </div>
+        </div>
+        <button class="btn-modern-primary rounded-pill px-4 shadow-lg" (click)="showAddForm = !showAddForm">
+          <i class="bi" [ngClass]="showAddForm ? 'bi-x-lg' : 'bi-plus-lg'"></i> 
+          {{ showAddForm ? 'Close Form' : 'Post New Vacancy' }}
+        </button>
+      </div>
+    </div>
+    
+    @if (isLoading) {
+      <div class="text-center py-5 my-5">
+        <div class="spinner-grow text-emerald" style="width: 3rem; height: 3rem;" role="status"></div>
+        <p class="mt-4 text-secondary fs-5">Syncing data...</p>
+      </div>
+    } @else {
+
+      <!-- New Vacancy Form -->
+      @if (showAddForm) {
+        <div class="glass-panel border-0 shadow-lg rounded-4 mb-5 p-4 position-relative overflow-hidden">
+          <div class="panel-glow"></div>
+          <h4 class="fw-bold text-white mb-4 position-relative z-1">Post a New Position</h4>
+          <div class="row g-3 position-relative z-1">
+            <div class="col-md-4">
+              <input type="text" class="form-control modern-input w-100" [(ngModel)]="newJob.title" placeholder="Job Title (e.g. Senior Java Dev)">
+            </div>
+            <div class="col-md-6">
+              <textarea class="form-control modern-input w-100" [(ngModel)]="newJob.description" placeholder="Detailed Job Description" rows="2"></textarea>
+            </div>
+            <div class="col-md-3">
+              <label class="text-secondary small fw-bold d-block mb-1">Start Date</label>
+              <input type="date" class="form-control modern-input w-100" [(ngModel)]="newJob.start_date">
+            </div>
+            <div class="col-md-3">
+              <label class="text-secondary small fw-bold d-block mb-1">End Date</label>
+              <input type="date" class="form-control modern-input w-100" [(ngModel)]="newJob.end_date">
+            </div>
+            <div class="col-md-3">
+              <label class="text-secondary small fw-bold d-block mb-1">Location</label>
+              <input type="text" class="form-control modern-input w-100" [(ngModel)]="newJob.location" placeholder="Location">
+            </div>
+            <div class="col-md-3">
+              <label class="text-secondary small fw-bold d-block mb-1">Salary (£)</label>
+              <input type="number" class="form-control modern-input w-100" [(ngModel)]="newJob.salary" placeholder="Salary (£)">
+            </div>
+            <div class="col-md-2">
+              <label class="text-secondary small fw-bold d-block mb-1">Status</label>
+              <select class="form-select modern-input w-100" [(ngModel)]="newJob.status">
+                <option value="Open">Open</option>
+                <option value="Interviewing">Interviewing</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button class="btn-modern-primary w-100 h-100" (click)="onAddJob()">Publish</button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Analytics Cards -->
+      <div class="row mb-5 g-4">
+        @for (stat of stats; track stat._id) {
+          <div class="col-md-3">
+            <div class="stat-card p-4 rounded-4 position-relative overflow-hidden h-100">
+              <div class="stat-glow"></div>
+              <div class="position-relative z-1">
+                <small class="text-uppercase text-secondary fw-bold tracking-wider">{{ stat._id | titlecase }}</small>
+                <div class="fs-2 fw-bold text-white mt-2 mb-1">£{{ stat.average_salary | number:'1.0-0' }}</div>
+                <small class="text-emerald fw-bold d-flex align-items-center">
+                  <i class="bi bi-graph-up-arrow me-2"></i> Avg. Salary
+                </small>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Management Table -->
+      <h3 class="fw-bold mb-4 text-white">Active Vacancies</h3>
+      <div class="glass-panel border-0 shadow-lg rounded-4 overflow-hidden mb-5">
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle mb-0 modern-table">
+            <thead>
+              <tr>
+                <th class="ps-4 text-uppercase text-secondary small fw-bold border-bottom-0">Role / ID</th>
+                <th class="text-uppercase text-secondary small fw-bold border-bottom-0">Location</th>
+                <th class="text-uppercase text-secondary small fw-bold border-bottom-0">Salary</th>
+                <th class="text-uppercase text-secondary small fw-bold border-bottom-0">Status</th>
+                <th class="text-center text-uppercase text-secondary small fw-bold border-bottom-0">Applicants</th>
+                <th class="text-end px-4 text-uppercase text-secondary small fw-bold border-bottom-0">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (job of pagedJobs; track job.job_id) {
+                <tr [class.edit-mode-row]="editId === job.job_id">
+                  <td class="ps-4">
+                    @if (editId === job.job_id) {
+                      <input type="text" [(ngModel)]="job.title" class="form-control modern-input form-control-sm mb-2" placeholder="Title">
+                      <textarea [(ngModel)]="job.description" class="form-control modern-input form-control-sm mb-2" placeholder="Description" rows="2"></textarea>
+                      <div class="d-flex gap-2">
+                        <input type="date" [(ngModel)]="job.start_date" class="form-control modern-input form-control-sm">
+                        <input type="date" [(ngModel)]="job.end_date" class="form-control modern-input form-control-sm">
+                      </div>
+                    } @else {
+                      <div class="fw-bold text-white mb-1">{{ job.title }}</div>
+                      <div class="text-secondary small text-truncate" style="max-width: 250px;" [title]="job.description">
+                        {{ job.description }}
+                      </div>
+                      <div class="mt-2 small">
+                        <span class="text-emerald opacity-75"><i class="bi bi-calendar-range me-1"></i> {{ job.start_date }} to {{ job.end_date }}</span>
+                      </div>
+                      <span class="badge badge-emerald-soft mt-2">{{ job.job_id }}</span>
+                    }
+                  </td>
+                  
+                  <td>
+                    @if (editId === job.job_id) {
+                      <input type="text" [(ngModel)]="job.location" class="form-control modern-input form-control-sm">
+                    } @else {
+                      <span class="text-light">{{ job.location }}</span>
+                    }
+                  </td>
+
+                  <td>
+                    @if (editId === job.job_id) {
+                      <input type="number" [(ngModel)]="job.salary" class="form-control modern-input form-control-sm">
+                    } @else {
+                      <span class="text-emerald fw-bold">£{{ job.salary | number }}</span>
+                    }
+                  </td>
+
+                  <td>
+                    @if (editId === job.job_id) {
+                      <select [(ngModel)]="job.status" class="form-select modern-input form-select-sm">
+                        <option value="Open">Open</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Closed">Closed</option>
+                      </select>
+                    } @else {
+                      <span class="status-indicator" [ngClass]="{
+                        'status-open': job.status === 'Open',
+                        'status-warning': job.status === 'Interviewing',
+                        'status-closed': job.status === 'Closed'
+                      }">
+                        <span class="status-dot"></span> {{ job.status }}
+                      </span>
+                    }
+                  </td>
+
+                  <td class="text-center">
+                    <button class="btn-modern-outline btn-sm rounded-pill px-3 py-1" (click)="viewApps(job)">
+                      <span class="badge bg-emerald text-dark rounded-circle me-1 px-2">{{ job.applications?.length || 0 }}</span>
+                      View
+                    </button>
+                  </td>
+
+                  <td class="text-end px-4">
+                    @if (editId === job.job_id) {
+                      <button class="btn btn-sm btn-success me-2 px-3 rounded-pill shadow-sm" (click)="$event.stopPropagation(); saveUpdate(job)">Save</button>
+                      <button class="btn btn-sm btn-outline-light px-3 rounded-pill" (click)="cancelEdit()">Cancel</button>
+                    } @else {
+                      <button class="btn-modern-outline-light btn-sm me-2 rounded-pill px-3" (click)="startEdit(job)">
+                        <i class="bi bi-pencil-square"></i>
+                      </button>
+                      <button class="btn-modern-danger btn-sm rounded-pill px-3" (click)="onDelete(job.job_id)">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Arrow Pagination -->
+      @if (totalPages > 1) {
+        <div class="d-flex align-items-center justify-content-center gap-3 mt-4 pb-2">
+          <button class="pagination-arrow" (click)="prevPage()" [disabled]="currentPage === 1" [class.disabled]="currentPage === 1">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <span class="pagination-info">
+            Page <strong>{{ currentPage }}</strong> of <strong>{{ totalPages }}</strong>
+            &nbsp;·&nbsp; {{ jobs.length }} total records
+          </span>
+          <button class="pagination-arrow" (click)="nextPage()" [disabled]="currentPage === totalPages" [class.disabled]="currentPage === totalPages">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Applicants Modal Overlay -->
+  @if (showApplicantsModal) {
+    <div class="modal-overlay">
+      <div class="modal-glass-card">
+        <div class="modal-header d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 class="text-white fw-bold mb-0">Applicants</h3>
+            <small class="text-emerald">{{ selectedJobTitle }}</small>
+          </div>
+          <button class="btn-close-glass" (click)="closeApplicantsModal()">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body custom-scrollbar">
+          @for (app of selectedJobApplicants; track app.applied_at) {
+            <div class="applicant-card mb-3 p-3">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <h5 class="text-white fw-bold mb-0">{{ app.name || app.user_id }}</h5>
+                  <div class="text-secondary smaller mt-1">Applied: {{ app.applied_at | date:'shortDate' }}</div>
+                </div>
+                <div class="status-badge-small" [ngClass]="getStatusClass(app.status)">
+                  {{ app.status }}
+                </div>
+              </div>
+              
+              <div class="text-secondary small mb-3">
+                <i class="bi bi-envelope me-2"></i> {{ app.email }}
+                @if (app.portfolio) {
+                  <span class="ms-3"><i class="bi bi-link-45deg me-1"></i> <a [href]="app.portfolio" target="_blank" class="text-emerald text-decoration-none">Portfolio</a></span>
+                }
+              </div>
+
+              @if (app.coverLetter) {
+                <div class="cover-letter-box p-3 mb-3 rounded-3 small">
+                  <span class="text-emerald fw-bold d-block mb-1">Cover Letter:</span>
+                  <p class="text-light mb-0">{{ app.coverLetter }}</p>
+                </div>
+              }
+
+              <div class="d-flex gap-2 pt-2 border-top border-secondary border-opacity-10">
+                <button class="btn btn-success btn-sm flex-grow-1 rounded-pill" 
+                  [disabled]="app.status === 'Accepted'"
+                  (click)="updateApplicationStatus(app, 'Accepted')">
+                  <i class="bi bi-check-circle me-1"></i> Accept
+                </button>
+                <button class="btn btn-danger btn-sm flex-grow-1 rounded-pill" 
+                  [disabled]="app.status === 'Rejected'"
+                  (click)="updateApplicationStatus(app, 'Rejected')">
+                  <i class="bi bi-x-circle me-1"></i> Reject
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

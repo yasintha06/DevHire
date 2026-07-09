@@ -1,0 +1,238 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>dev-hire-front-end documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">dev-hire-front-end documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<h1>DevHire: Professional Talent Acquisition Platform 🚀</h1>
+<p>DevHire is a state-of-the-art Full-Stack Applicant Tracking System (ATS) designed to bridge the gap between elite technical talent and recruitment teams. Built with <strong>Angular 21</strong>, <strong>Python/Flask</strong>, and <strong>MongoDB</strong>, it features a professional &quot;Glassmorphic&quot; design system and a complete job application lifecycle.</p>
+<h2>🌟 Key Features</h2>
+<ul>
+<li><strong>Smart Search:</strong> Unified glassmorphic search bar across Home, Browse, and Admin Hub.</li>
+<li><strong>Hybrid Auth:</strong> Seamless support for both Local JWT authentication and Google/Auth0 social login.</li>
+<li><strong>Live Applicant Tracking:</strong> Real-time status updates (Pending/Accepted/Rejected) persisted in MongoDB.</li>
+<li><strong>Admin Hub:</strong> Comprehensive recruitment dashboard with analytics, vacancy management, and applicant review tools.</li>
+<li><strong>Professional Aesthetics:</strong> Modern dark-emerald theme with micro-animations and responsive layouts.</li>
+</ul>
+<hr>
+<h2>🛠️ Technical Stack</h2>
+<ul>
+<li><strong>Frontend:</strong> Angular 21 (Standalone Components, Signals, RxJS)</li>
+<li><strong>Backend:</strong> Python 3.12, Flask, JWT-Extended</li>
+<li><strong>Database:</strong> MongoDB (using positional operators for optimized nested updates)</li>
+<li><strong>Security:</strong> Auth0 Integration &amp; Custom JWT Interceptors</li>
+<li><strong>Documentation:</strong> Compodoc Static Documentation</li>
+</ul>
+<hr>
+<h2>⚙️ Setup &amp; Installation</h2>
+<h3>1. Backend (Python/Flask)</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">cd DevHireBackEnd
+pip install -r requirements.txt
+python app.py</code></pre></div><p><em>The server runs on <code>http://127.0.0.1:5001</code></em></p>
+<h3>2. Frontend (Angular)</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">cd DevHireFrontEnd
+npm install
+ng serve</code></pre></div><p><em>The application runs on <code>http://localhost:4200</code></em></p>
+<h3>3. Database Seeding</h3>
+<p>To populate the system with 100 professional job listings and mock applicant data:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">python DevHireBackEnd/seed_data.py</code></pre></div><hr>
+<h2>🔑 Demonstration Credentials</h2>
+<ul>
+<li><strong>Admin Login:</strong> <code>admin</code> / <code>admin123</code> (Staff Hub Access)</li>
+<li><strong>Member Login:</strong> Register a new account or use <strong>Continue with Google</strong>.</li>
+</ul>
+<h2>✅ Quality Assurance</h2>
+<ul>
+<li><strong>Unit Testing:</strong> 36/36 passing tests (<code>ng test</code>)</li>
+<li><strong>Documentation:</strong> Up-to-date architecture docs available in <code>/documentation</code></li>
+</ul>
+<hr>
+<p><em>Created as part of the Full Stack Development (CW2) Submission.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+       <script nomodule src="./js/menu-wc_es5.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

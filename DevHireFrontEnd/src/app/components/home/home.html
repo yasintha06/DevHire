@@ -1,0 +1,146 @@
+<div class="home-master">
+  <!-- Dribbble Mesh Glow -->
+  <div class="mesh-glow"></div>
+  
+  <!-- Hero Section -->
+  <section class="hero-container container">
+    <div class="row align-items-center min-vh-80">
+      
+      <!-- Left Content: Large Text & Floating Buttons -->
+      <div class="col-lg-6 pt-2 hero-text-block">
+        <div class="kicker-wrap mb-3">
+          <span class="pill-badge">Next-Gen Recruitment Infrastructure</span>
+        </div>
+        <h1 class="hero-title">
+          The Intelligent Way to <br>
+          <span class="text-emerald">Scale Your Tech Team</span>
+        </h1>
+        <p class="hero-subtitle">
+          Connect with elite developers through our specialized ecosystem. 
+          DevHire provides the tools to bridge technical talent and rapid growth.
+        </p>
+
+        <!-- Home Hero Search Bar -->
+        <div class="search-glass-container mt-4" style="max-width: 600px;">
+          <div class="row g-0 align-items-center">
+            <div class="col-md-8 position-relative">
+              <i class="bi bi-search position-absolute search-icon"></i>
+              <input type="text" class="form-control glass-input" placeholder="Search roles or skills..." [(ngModel)]="homeSearch">
+            </div>
+            <div class="col-md-4">
+              <button class="btn-modern-primary w-100 m-1 rounded-pill" (click)="goToJobs()">
+                Search <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Modern Floating Button Group -->
+        <div class="button-group-floating mt-5">
+          <button routerLink="/jobs" class="btn-floating-primary">
+            <i class="bi bi-rocket-takeoff-fill me-2"></i> Explore Jobs
+          </button>
+          <button class="btn-floating-glass" data-bs-toggle="modal" data-bs-target="#howItWorksModal">
+            <i class="bi bi-play-circle-fill me-2"></i> How it works
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Content: Tech Image & 100+ Stat -->
+      <div class="col-lg-6 d-none d-lg-block position-relative">
+        <div class="image-perspective-container">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000" 
+               class="hero-tech-img" alt="Tech Workspace">
+          
+          <!-- Floating Stat Pill -->
+          <div class="floating-stat-pill">
+            <div class="stat-icon"><i class="bi bi-cpu-fill"></i></div>
+            <div>
+              <div class="small text-secondary fw-semibold">Active Postings</div>
+              <div class="fw-bold text-white fs-5">100+ Positions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Floating Bento Features Section -->
+  <section id="features" class="container pb-5">
+    <div class="row g-4 mt-2">
+      <div class="col-md-4">
+        <div class="feature-floating-card">
+          <div class="icon-pill"><i class="bi bi-people-fill"></i></div>
+          <h3 class="text-white fw-bold">Public Guests</h3>
+          <p class="text-secondary">Explore high-level vacancy data and market trends without an account.</p>
+          <div class="card-footer-link" routerLink="/jobs">Browse Jobs <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-floating-card featured">
+          <div class="icon-pill"><i class="bi bi-person-workspace"></i></div>
+          <h3 class="text-white fw-bold">Members</h3>
+          <p class="text-secondary">Manage your profile, track applications, and engage with hiring pipelines.</p>
+          <div class="card-footer-link" routerLink="/register">Join Now <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-floating-card">
+          <div class="icon-pill"><i class="bi bi-shield-lock-fill"></i></div>
+          <h3 class="text-white fw-bold">Staff Portal</h3>
+          <p class="text-secondary">Administrative tools for vacancy oversight and recruitment analytics.</p>
+          <div class="card-footer-link" routerLink="/login">Admin Login <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works Modal -->
+  <div class="modal fade" id="howItWorksModal" tabindex="-1" aria-labelledby="howItWorksModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content custom-glass-modal">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title text-white fw-bold fs-4" id="howItWorksModalLabel">How DevHire Works</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 p-md-5">
+          <div class="row g-4 position-relative">
+            <!-- connecting line -->
+            <div class="connecting-line d-none d-md-block"></div>
+            
+            <!-- Step 1 -->
+            <div class="col-md-4 text-center position-relative z-1">
+              <div class="step-icon-wrapper mb-4 mx-auto">
+                <i class="bi bi-person-plus-fill"></i>
+              </div>
+              <h4 class="text-white fw-bold mb-3 fs-5">1. Join DevHire</h4>
+              <p class="text-secondary small lh-lg">Create your profile and showcase your skills to top tech companies.</p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="col-md-4 text-center position-relative z-1">
+              <div class="step-icon-wrapper mb-4 mx-auto">
+                <i class="bi bi-search"></i>
+              </div>
+              <h4 class="text-white fw-bold mb-3 fs-5">2. Find Your Fit</h4>
+              <p class="text-secondary small lh-lg">Browse curated opportunities that match your technical expertise.</p>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="col-md-4 text-center position-relative z-1">
+              <div class="step-icon-wrapper mb-4 mx-auto">
+                <i class="bi bi-rocket-takeoff-fill"></i>
+              </div>
+              <h4 class="text-white fw-bold mb-3 fs-5">3. Get Hired</h4>
+              <p class="text-secondary small lh-lg">Connect directly with hiring managers and land your dream role.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pb-5">
+          <button type="button" class="btn-floating-primary m-0" data-bs-dismiss="modal" routerLink="/register">Get Started Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="applications-wrapper">
+  <div class="container py-5 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      <div>
+        <h1 class="display-5 fw-bold text-white mb-2">My <span class="text-emerald">Applications</span></h1>
+        <p class="text-secondary fs-5">Track the progress of your professional journey.</p>
+      </div>
+      <button class="btn-refresh-glass" (click)="loadApplications()">
+        <i class="bi bi-arrow-clockwise me-2"></i> Refresh Status
+      </button>
+    </div>
+
+    @if (isLoading) {
+      <div class="text-center py-5">
+        <div class="spinner-grow text-emerald" style="width: 3rem; height: 3rem;" role="status"></div>
+        <p class="mt-4 text-secondary fs-5">Retrieving your applications...</p>
+      </div>
+    } @else {
+      @if (applications.length > 0) {
+        <div class="row g-4">
+          @for (app of applications; track app.job_id) {
+            <div class="col-lg-6">
+              <div class="app-glass-card p-4 h-100 position-relative overflow-hidden">
+                <div class="card-glow"></div>
+                <div class="position-relative z-1 d-flex flex-column h-100">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                      <span class="badge badge-emerald-soft mb-2">{{ app.job_id }}</span>
+                      <h3 class="fw-bold text-white mb-1">{{ app.job_title }}</h3>
+                    </div>
+                    <div class="status-badge" [ngClass]="getStatusClass(app.status)">
+                      <span class="status-dot"></span> {{ app.status }}
+                    </div>
+                  </div>
+
+                  <div class="mt-auto pt-4 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
+                    <div class="text-secondary small">
+                      <i class="bi bi-calendar3 me-2"></i> Applied on {{ app.applied_at | date:'mediumDate' }}
+                    </div>
+                    <button class="btn-view-job" [routerLink]="['/jobs', app.job_id]">
+                      View Listing <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state text-center py-5 rounded-4">
+          <i class="bi bi-file-earmark-text fs-1 text-secondary mb-4 d-block"></i>
+          <h3 class="text-white fw-bold">No Applications Yet</h3>
+          <p class="text-secondary mb-4">Start your journey by exploring available roles.</p>
+          <button class="btn-modern-primary rounded-pill px-5 py-3" routerLink="/jobs">
+            Browse All Jobs
+          </button>
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,16 @@
+/* Professional Dark Theme Variables */
+:root {
+  --bg-dark: #0f172a;       /* Deep Slate Background */
+  --card-bg: #1e293b;       /* Slightly lighter card background */
+  --text-main: #f8fafc;     /* Off-white text for readability */
+  --text-muted: #94a3b8;    /* Grey text for secondary info */
+  --accent-color: #6366f1;  /* Professional Indigo/Blue */
+  --accent-hover: #4f46e5;
+  --border-color: #334155;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+}

@@ -1,0 +1,750 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>dev-hire-front-end documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">dev-hire-front-end documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Home</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/home/home.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/components/home/home.ts:11</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+
+@Component({
+  selector: &#x27;app-home&#x27;,
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: &#x27;./home.html&#x27;,
+  styleUrls: [&#x27;./home.css&#x27;]
+})
+export class Home {
+constructor() {}
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;home-master&quot;&gt;
+  &lt;!-- Dribbble Mesh Glow --&gt;
+  &lt;div class&#x3D;&quot;mesh-glow&quot;&gt;&lt;/div&gt;
+  
+  &lt;!-- Hero Section --&gt;
+  &lt;section class&#x3D;&quot;hero-container container&quot;&gt;
+    &lt;div class&#x3D;&quot;row align-items-center min-vh-80&quot;&gt;
+      
+      &lt;!-- Left Content: Large Text &amp; Floating Buttons --&gt;
+      &lt;div class&#x3D;&quot;col-lg-6 pt-2 hero-text-block&quot;&gt;
+        &lt;div class&#x3D;&quot;kicker-wrap mb-3&quot;&gt;
+          &lt;span class&#x3D;&quot;pill-badge&quot;&gt;Next-Gen Recruitment Infrastructure&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h1 class&#x3D;&quot;hero-title&quot;&gt;
+          The Intelligent Way to &lt;br&gt;
+          &lt;span class&#x3D;&quot;text-emerald&quot;&gt;Scale Your Tech Team&lt;/span&gt;
+        &lt;/h1&gt;
+        &lt;p class&#x3D;&quot;hero-subtitle&quot;&gt;
+          Connect with elite developers through our specialized ecosystem. 
+          DevHire provides the tools to bridge technical talent and rapid growth.
+        &lt;/p&gt;
+        
+        &lt;!-- Modern Floating Button Group --&gt;
+        &lt;div class&#x3D;&quot;button-group-floating mt-5&quot;&gt;
+          &lt;button routerLink&#x3D;&quot;/jobs&quot; class&#x3D;&quot;btn-floating-primary&quot;&gt;
+            &lt;i class&#x3D;&quot;bi bi-rocket-takeoff-fill me-2&quot;&gt;&lt;/i&gt; Explore Jobs
+          &lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-floating-glass&quot; data-bs-toggle&#x3D;&quot;modal&quot; data-bs-target&#x3D;&quot;#howItWorksModal&quot;&gt;
+            &lt;i class&#x3D;&quot;bi bi-play-circle-fill me-2&quot;&gt;&lt;/i&gt; How it works
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Right Content: Tech Image &amp; 100+ Stat --&gt;
+      &lt;div class&#x3D;&quot;col-lg-6 d-none d-lg-block position-relative&quot;&gt;
+        &lt;div class&#x3D;&quot;image-perspective-container&quot;&gt;
+          &lt;img src&#x3D;&quot;https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto&#x3D;format&amp;fit&#x3D;crop&amp;q&#x3D;80&amp;w&#x3D;1000&quot; 
+               class&#x3D;&quot;hero-tech-img&quot; alt&#x3D;&quot;Tech Workspace&quot;&gt;
+          
+          &lt;!-- Floating Stat Pill --&gt;
+          &lt;div class&#x3D;&quot;floating-stat-pill&quot;&gt;
+            &lt;div class&#x3D;&quot;stat-icon&quot;&gt;&lt;i class&#x3D;&quot;bi bi-cpu-fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+            &lt;div&gt;
+              &lt;div class&#x3D;&quot;small text-secondary fw-semibold&quot;&gt;Active Postings&lt;/div&gt;
+              &lt;div class&#x3D;&quot;fw-bold text-white fs-5&quot;&gt;100+ Positions&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Floating Bento Features Section --&gt;
+  &lt;section id&#x3D;&quot;features&quot; class&#x3D;&quot;container pb-5&quot;&gt;
+    &lt;div class&#x3D;&quot;row g-4 mt-2&quot;&gt;
+      &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;feature-floating-card&quot;&gt;
+          &lt;div class&#x3D;&quot;icon-pill&quot;&gt;&lt;i class&#x3D;&quot;bi bi-people-fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;h3 class&#x3D;&quot;text-white fw-bold&quot;&gt;Public Guests&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-secondary&quot;&gt;Explore high-level vacancy data and market trends without an account.&lt;/p&gt;
+          &lt;div class&#x3D;&quot;card-footer-link&quot; routerLink&#x3D;&quot;/jobs&quot;&gt;Browse Jobs &lt;i class&#x3D;&quot;bi bi-arrow-right&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;feature-floating-card featured&quot;&gt;
+          &lt;div class&#x3D;&quot;icon-pill&quot;&gt;&lt;i class&#x3D;&quot;bi bi-person-workspace&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;h3 class&#x3D;&quot;text-white fw-bold&quot;&gt;Members&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-secondary&quot;&gt;Manage your profile, track applications, and engage with hiring pipelines.&lt;/p&gt;
+          &lt;div class&#x3D;&quot;card-footer-link&quot; routerLink&#x3D;&quot;/register&quot;&gt;Join Now &lt;i class&#x3D;&quot;bi bi-arrow-right&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;feature-floating-card&quot;&gt;
+          &lt;div class&#x3D;&quot;icon-pill&quot;&gt;&lt;i class&#x3D;&quot;bi bi-shield-lock-fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;h3 class&#x3D;&quot;text-white fw-bold&quot;&gt;Staff Portal&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-secondary&quot;&gt;Administrative tools for vacancy oversight and recruitment analytics.&lt;/p&gt;
+          &lt;div class&#x3D;&quot;card-footer-link&quot; routerLink&#x3D;&quot;/login&quot;&gt;Admin Login &lt;i class&#x3D;&quot;bi bi-arrow-right&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- How it Works Modal --&gt;
+  &lt;div class&#x3D;&quot;modal fade&quot; id&#x3D;&quot;howItWorksModal&quot; tabindex&#x3D;&quot;-1&quot; aria-labelledby&#x3D;&quot;howItWorksModalLabel&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+    &lt;div class&#x3D;&quot;modal-dialog modal-dialog-centered modal-lg&quot;&gt;
+      &lt;div class&#x3D;&quot;modal-content custom-glass-modal&quot;&gt;
+        &lt;div class&#x3D;&quot;modal-header border-0 pb-0&quot;&gt;
+          &lt;h5 class&#x3D;&quot;modal-title text-white fw-bold fs-4&quot; id&#x3D;&quot;howItWorksModalLabel&quot;&gt;How DevHire Works&lt;/h5&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-close btn-close-white&quot; data-bs-dismiss&#x3D;&quot;modal&quot; aria-label&#x3D;&quot;Close&quot;&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;modal-body p-4 p-md-5&quot;&gt;
+          &lt;div class&#x3D;&quot;row g-4 position-relative&quot;&gt;
+            &lt;!-- connecting line --&gt;
+            &lt;div class&#x3D;&quot;connecting-line d-none d-md-block&quot;&gt;&lt;/div&gt;
+            
+            &lt;!-- Step 1 --&gt;
+            &lt;div class&#x3D;&quot;col-md-4 text-center position-relative z-1&quot;&gt;
+              &lt;div class&#x3D;&quot;step-icon-wrapper mb-4 mx-auto&quot;&gt;
+                &lt;i class&#x3D;&quot;bi bi-person-plus-fill&quot;&gt;&lt;/i&gt;
+              &lt;/div&gt;
+              &lt;h4 class&#x3D;&quot;text-white fw-bold mb-3 fs-5&quot;&gt;1. Join DevHire&lt;/h4&gt;
+              &lt;p class&#x3D;&quot;text-secondary small lh-lg&quot;&gt;Create your profile and showcase your skills to top tech companies.&lt;/p&gt;
+            &lt;/div&gt;
+            
+            &lt;!-- Step 2 --&gt;
+            &lt;div class&#x3D;&quot;col-md-4 text-center position-relative z-1&quot;&gt;
+              &lt;div class&#x3D;&quot;step-icon-wrapper mb-4 mx-auto&quot;&gt;
+                &lt;i class&#x3D;&quot;bi bi-search&quot;&gt;&lt;/i&gt;
+              &lt;/div&gt;
+              &lt;h4 class&#x3D;&quot;text-white fw-bold mb-3 fs-5&quot;&gt;2. Find Your Fit&lt;/h4&gt;
+              &lt;p class&#x3D;&quot;text-secondary small lh-lg&quot;&gt;Browse curated opportunities that match your technical expertise.&lt;/p&gt;
+            &lt;/div&gt;
+            
+            &lt;!-- Step 3 --&gt;
+            &lt;div class&#x3D;&quot;col-md-4 text-center position-relative z-1&quot;&gt;
+              &lt;div class&#x3D;&quot;step-icon-wrapper mb-4 mx-auto&quot;&gt;
+                &lt;i class&#x3D;&quot;bi bi-rocket-takeoff-fill&quot;&gt;&lt;/i&gt;
+              &lt;/div&gt;
+              &lt;h4 class&#x3D;&quot;text-white fw-bold mb-3 fs-5&quot;&gt;3. Get Hired&lt;/h4&gt;
+              &lt;p class&#x3D;&quot;text-secondary small lh-lg&quot;&gt;Connect directly with hiring managers and land your dream role.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;modal-footer border-0 justify-content-center pb-5&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-floating-primary m-0&quot; data-bs-dismiss&#x3D;&quot;modal&quot; routerLink&#x3D;&quot;/register&quot;&gt;Get Started Now&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* 1. Global Page Layout */
+.home-master {
+  padding-top: 100px; /* Perfect spacing below navbar */
+  background-color: #010604 !important;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-glow {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+  filter: blur(80px);
+}
+
+/* 2. Kicker Badge */
+.pill-badge {
+  background: rgba(5, 16, 10, 0.8);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #86efac;
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 3. Large Typography */
+.hero-title {
+  font-family: &#x27;Plus Jakarta Sans&#x27;, sans-serif;
+  font-size: clamp(3rem, 6vw, 4.2rem) !important;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.text-emerald {
+  color: #10b981;
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.25);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: #94a3b8;
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+/* 4. Modern Floating Buttons */
+.btn-floating-primary {
+  background: #10b981 !important;
+  color: #010604 !important;
+  border: none;
+  padding: 1.1rem 2.5rem;
+  border-radius: 16px; 
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.btn-floating-primary:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn-floating-glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #ffffff !important;
+  padding: 1.1rem 2.2rem;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-floating-glass:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. Image &amp; Perspective Container */
+.image-perspective-container {
+  position: relative;
+  width: 100%; 
+  margin-left: auto;
+}
+
+.hero-tech-img {
+  width: 100%;
+  border-radius: 35px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  transform: perspective(1000px) rotateY(-8deg) scale(1.05);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  transition: 0.5s ease;
+}
+
+.hero-tech-img:hover {
+  transform: perspective(1000px) rotateY(0deg) scale(1.1);
+}
+
+/* 6. 100+ Stat Pill */
+.floating-stat-pill {
+  position: absolute;
+  bottom: 12%;
+  left: -40px; 
+  background: rgba(5, 16, 10, 0.9);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 1.2rem 1.5rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* 7. Floating Bento Features */
+.feature-floating-card {
+  background: #05100a;
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  padding: 35px;
+  border-radius: 24px;
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+}
+
+.feature-floating-card:hover {
+  transform: translateY(-12px); 
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.feature-floating-card.featured {
+  background: linear-gradient(180deg, #05100a 0%, rgba(16, 185, 129, 0.05) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.icon-pill {
+  width: 48px;
+  height: 48px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+}
+
+.feature-floating-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.feature-floating-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.card-footer-link {
+  margin-top: 25px;
+  color: #10b981;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 8. How It Works Modal */
+.custom-glass-modal {
+  background: rgba(5, 16, 10, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.step-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+  transition: all 0.3s ease;
+}
+
+.step-icon-wrapper:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.connecting-line {
+  position: absolute;
+  top: 35px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.3), transparent);
+  z-index: 0;
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="home-master">  <!-- Dribbble Mesh Glow -->  <div class="mesh-glow"></div>    <!-- Hero Section -->  <section class="hero-container container">    <div class="row align-items-center min-vh-80">            <!-- Left Content: Large Text & Floating Buttons -->      <div class="col-lg-6 pt-2 hero-text-block">        <div class="kicker-wrap mb-3">          <span class="pill-badge">Next-Gen Recruitment Infrastructure</span>        </div>        <h1 class="hero-title">          The Intelligent Way to <br>          <span class="text-emerald">Scale Your Tech Team</span>        </h1>        <p class="hero-subtitle">          Connect with elite developers through our specialized ecosystem.           DevHire provides the tools to bridge technical talent and rapid growth.        </p>                <!-- Modern Floating Button Group -->        <div class="button-group-floating mt-5">          <button routerLink="/jobs" class="btn-floating-primary">            <i class="bi bi-rocket-takeoff-fill me-2"></i> Explore Jobs          </button>          <button class="btn-floating-glass" data-bs-toggle="modal" data-bs-target="#howItWorksModal">            <i class="bi bi-play-circle-fill me-2"></i> How it works          </button>        </div>      </div>      <!-- Right Content: Tech Image & 100+ Stat -->      <div class="col-lg-6 d-none d-lg-block position-relative">        <div class="image-perspective-container">          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000"                class="hero-tech-img" alt="Tech Workspace">                    <!-- Floating Stat Pill -->          <div class="floating-stat-pill">            <div class="stat-icon"><i class="bi bi-cpu-fill"></i></div>            <div>              <div class="small text-secondary fw-semibold">Active Postings</div>              <div class="fw-bold text-white fs-5">100+ Positions</div>            </div>          </div>        </div>      </div>    </div>  </section>  <!-- Floating Bento Features Section -->  <section id="features" class="container pb-5">    <div class="row g-4 mt-2">      <div class="col-md-4">        <div class="feature-floating-card">          <div class="icon-pill"><i class="bi bi-people-fill"></i></div>          <h3 class="text-white fw-bold">Public Guests</h3>          <p class="text-secondary">Explore high-level vacancy data and market trends without an account.</p>          <div class="card-footer-link" routerLink="/jobs">Browse Jobs <i class="bi bi-arrow-right"></i></div>        </div>      </div>      <div class="col-md-4">        <div class="feature-floating-card featured">          <div class="icon-pill"><i class="bi bi-person-workspace"></i></div>          <h3 class="text-white fw-bold">Members</h3>          <p class="text-secondary">Manage your profile, track applications, and engage with hiring pipelines.</p>          <div class="card-footer-link" routerLink="/register">Join Now <i class="bi bi-arrow-right"></i></div>        </div>      </div>      <div class="col-md-4">        <div class="feature-floating-card">          <div class="icon-pill"><i class="bi bi-shield-lock-fill"></i></div>          <h3 class="text-white fw-bold">Staff Portal</h3>          <p class="text-secondary">Administrative tools for vacancy oversight and recruitment analytics.</p>          <div class="card-footer-link" routerLink="/login">Admin Login <i class="bi bi-arrow-right"></i></div>        </div>      </div>    </div>  </section>  <!-- How it Works Modal -->  <div class="modal fade" id="howItWorksModal" tabindex="-1" aria-labelledby="howItWorksModalLabel" aria-hidden="true">    <div class="modal-dialog modal-dialog-centered modal-lg">      <div class="modal-content custom-glass-modal">        <div class="modal-header border-0 pb-0">          <h5 class="modal-title text-white fw-bold fs-4" id="howItWorksModalLabel">How DevHire Works</h5>          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>        </div>        <div class="modal-body p-4 p-md-5">          <div class="row g-4 position-relative">            <!-- connecting line -->            <div class="connecting-line d-none d-md-block"></div>                        <!-- Step 1 -->            <div class="col-md-4 text-center position-relative z-1">              <div class="step-icon-wrapper mb-4 mx-auto">                <i class="bi bi-person-plus-fill"></i>              </div>              <h4 class="text-white fw-bold mb-3 fs-5">1. Join DevHire</h4>              <p class="text-secondary small lh-lg">Create your profile and showcase your skills to top tech companies.</p>            </div>                        <!-- Step 2 -->            <div class="col-md-4 text-center position-relative z-1">              <div class="step-icon-wrapper mb-4 mx-auto">                <i class="bi bi-search"></i>              </div>              <h4 class="text-white fw-bold mb-3 fs-5">2. Find Your Fit</h4>              <p class="text-secondary small lh-lg">Browse curated opportunities that match your technical expertise.</p>            </div>                        <!-- Step 3 -->            <div class="col-md-4 text-center position-relative z-1">              <div class="step-icon-wrapper mb-4 mx-auto">                <i class="bi bi-rocket-takeoff-fill"></i>              </div>              <h4 class="text-white fw-bold mb-3 fs-5">3. Get Hired</h4>              <p class="text-secondary small lh-lg">Connect directly with hiring managers and land your dream role.</p>            </div>          </div>        </div>        <div class="modal-footer border-0 justify-content-center pb-5">          <button type="button" class="btn-floating-primary m-0" data-bs-dismiss="modal" routerLink="/register">Get Started Now</button>        </div>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AuthButtonComponent', 'selector': 'app-auth-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JobDetails', 'selector': 'app-job-details'},{'name': 'JobList', 'selector': 'app-job-list'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NavigationComponent', 'selector': 'app-navigation'},{'name': 'Register', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Home'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Home.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

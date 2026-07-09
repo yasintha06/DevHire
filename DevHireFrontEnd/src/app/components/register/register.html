@@ -1,0 +1,124 @@
+<div class="modern-auth-layout">
+  <div class="row g-0 w-100 h-100">
+    
+    <!-- Left Side: Splash / Branding -->
+    <div class="col-lg-6 d-none d-lg-flex splash-panel position-relative">
+      <div class="splash-overlay"></div>
+      
+      <!-- Mesh Glow -->
+      <div class="splash-glow"></div>
+      
+      <div class="splash-content">
+        <a routerLink="/" class="splash-brand text-decoration-none">
+          DEV<span class="text-emerald">HIRE</span>
+        </a>
+        <h1 class="splash-title mt-5">
+          Join the Developer <br> Ecosystem.
+        </h1>
+        <p class="splash-subtitle mt-4">
+          Create your profile, discover curated roles, and accelerate your tech career today.
+        </p>
+        
+        <!-- Trust badge -->
+        <div class="trust-badge mt-5 pt-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar-group d-flex">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="user" class="rounded-circle border border-2 border-dark" width="45">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100&h=100" alt="user" class="rounded-circle border border-2 border-dark" width="45" style="margin-left:-15px;">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100&h=100" alt="user" class="rounded-circle border border-2 border-dark" width="45" style="margin-left:-15px;">
+            </div>
+            <span class="text-secondary small fw-semibold">Trusted by 10,000+ engineers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div class="col-lg-6 form-panel d-flex align-items-center justify-content-center">
+      <div class="form-container w-100">
+        
+        <!-- Mobile brand -->
+        <div class="d-lg-none text-center mb-3 mt-3">
+          <a routerLink="/" class="splash-brand text-decoration-none text-white fs-3">
+            DEV<span class="text-emerald">HIRE</span>
+          </a>
+        </div>
+
+        <div class="text-center mb-3">
+          <h3 class="fw-bold text-white mb-1">Create Account</h3>
+          <p class="text-secondary small">Set up your DevHire workspace.</p>
+        </div>
+
+        <!-- Role Toggle (Replacing the switch for modern feel) -->
+        <div class="modern-tabs mb-3">
+          <div class="tab-pill" [class.active]="!user.isAdmin" (click)="user.isAdmin = false">Member</div>
+          <div class="tab-pill" [class.active]="user.isAdmin" (click)="user.isAdmin = true">Staff</div>
+        </div>
+
+        <form (submit)="onRegister()">
+          <div class="mb-3 input-group-modern position-relative">
+            <label class="form-label text-secondary small fw-semibold mb-1">Username</label>
+            <div class="input-wrapper">
+              <i class="bi bi-person text-secondary position-absolute ms-3"></i>
+              <input type="text" class="form-control modern-input w-100" [(ngModel)]="user.username" name="username" placeholder="Choose a unique username" required>
+            </div>
+          </div>
+          
+          <div class="mb-3 input-group-modern position-relative">
+            <label class="form-label text-secondary small fw-semibold mb-1">Password</label>
+            <div class="input-wrapper">
+              <i class="bi bi-lock text-secondary position-absolute ms-3"></i>
+              <input type="password" class="form-control modern-input w-100" [(ngModel)]="user.password" name="password" placeholder="Min. 8 characters" required>
+            </div>
+          </div>
+
+          @if (user.isAdmin) {
+            <div class="mb-3 input-group-modern position-relative">
+              <label class="form-label text-secondary small fw-semibold mb-1">
+                Admin Verification Code <span class="text-danger">*</span>
+              </label>
+              <div class="input-wrapper">
+                <i class="bi bi-shield-lock text-secondary position-absolute ms-3"></i>
+                <input type="password" class="form-control modern-input w-100" 
+                  [(ngModel)]="user.adminSecret" name="adminSecret" 
+                  placeholder="Enter organisation secret code" required>
+              </div>
+              <small class="text-secondary opacity-75 d-block mt-1">
+                <i class="bi bi-info-circle me-1"></i>Contact your organisation administrator for the verification code.
+              </small>
+            </div>
+          }
+
+          <button type="submit" class="btn-modern-primary w-100 py-2 mb-3 mt-2">
+            Register <i class="bi bi-person-plus ms-2"></i>
+          </button>
+
+          <!-- Success Popup Overlay -->
+          @if (showSuccess) {
+            <div class="success-popup-overlay">
+              <div class="success-popup-card">
+                <div class="success-icon-wrapper mb-3">
+                  <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h4 class="text-white fw-bold">{{ user.isAdmin ? '🛡️ Admin Access Granted!' : '🎉 Welcome Aboard!' }}</h4>
+                <p class="text-secondary small">{{ message }}</p>
+                <div class="spinner-border text-emerald spinner-border-sm mt-2" role="status"></div>
+              </div>
+            </div>
+          }
+
+          @if (message && !showSuccess) {
+            <div class="alert alert-danger mt-3 rounded-3 text-center small py-2 bg-dark border-0 text-white">
+              {{ message }}
+            </div>
+          }
+
+          <p class="text-center mt-3 small text-secondary">
+            Already have an account? <a routerLink="/login" class="text-emerald fw-bold text-decoration-none">Log In</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

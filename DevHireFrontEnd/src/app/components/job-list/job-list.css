@@ -1,0 +1,207 @@
+.browse-wrapper {
+  background-color: #010604;
+  min-height: 100vh;
+  padding-top: 40px;
+}
+
+.text-emerald {
+  color: #10b981 !important;
+}
+
+/* Glass Search Bar */
+.search-glass-container {
+  background: rgba(5, 16, 10, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 100px;
+  max-width: 800px;
+  padding: 4px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.search-icon {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  z-index: 5;
+}
+
+.glass-input {
+  background: transparent !important;
+  border: none !important;
+  color: white !important;
+  padding: 16px 20px 16px 45px !important;
+  font-size: 1.05rem;
+  border-radius: 100px;
+}
+
+.glass-input:focus {
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.glass-input::placeholder {
+  color: #475569;
+}
+
+/* Job Glass Card */
+.job-glass-card {
+  background: #05100a;
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.clickable-card {
+  cursor: pointer;
+}
+
+.job-glass-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(16, 185, 129, 0.4);
+  background: linear-gradient(180deg, #05100a 0%, rgba(16, 185, 129, 0.05) 100%);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.badge-emerald-soft {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-weight: 600;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.skill-tag-modern {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* Status Indicators */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-open {
+  color: #10b981;
+}
+.status-open .status-dot {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.status-closed {
+  color: #ef4444;
+}
+.status-closed .status-dot {
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+}
+
+/* Buttons */
+.btn-modern-primary {
+  background: #10b981;
+  color: #010604;
+  border: none;
+  font-weight: 700;
+  padding: 14px 24px;
+  transition: all 0.3s ease;
+}
+
+.btn-modern-primary:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+}
+
+.btn-modern-outline {
+  background: transparent;
+  color: #10b981;
+  border: 1px solid #10b981;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-modern-outline:hover {
+  background: rgba(16, 185, 129, 0.1);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.btn-modern-glass {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-modern-glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Arrow Pagination */
+.pagination-bar {
+  border-top: 1px solid rgba(16, 185, 129, 0.1);
+  padding-top: 1.5rem;
+}
+
+.pagination-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.pagination-arrow:hover:not(.disabled) {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10b981;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+.pagination-arrow.disabled,
+.pagination-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-info {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  min-width: 140px;
+  text-align: center;
+}
+
+.pagination-info strong {
+  color: #10b981;
+}

@@ -1,0 +1,56 @@
+ /* Import Professional Tech Font */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-deep: #010604;
+  --bg-surface: #05100a;
+  --emerald-glow: #10b981;
+  --text-primary: #f0fdf4;
+  --text-secondary: #94a3b8; /* Steel grey for professional contrast */
+  --nav-height: 80px; /* Reference height for spacing */
+}
+
+html, body {
+  background-color: var(--bg-deep) !important;
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif !important; /* Update Font */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* --- Global Modern Search Bar Styles --- */
+.search-glass-container {
+  background: rgba(5, 16, 10, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 100px;
+  padding: 4px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.search-icon {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  z-index: 5;
+}
+
+.glass-input {
+  background: transparent !important;
+  border: none !important;
+  color: white !important;
+  padding: 16px 20px 16px 45px !important;
+  font-size: 1.05rem;
+  border-radius: 100px;
+}
+
+.glass-input:focus {
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.glass-input::placeholder {
+  color: #475569;
+}

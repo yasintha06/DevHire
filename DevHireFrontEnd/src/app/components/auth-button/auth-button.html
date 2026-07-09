@@ -1,0 +1,18 @@
+<!-- If the user is logged in, show Logout -->
+<div *ngIf="auth.isAuthenticated$ | async; else loggedOut" class="auth-container">
+  <div class="user-profile me-3" *ngIf="auth.user$ | async as user">
+    <img [src]="user.picture" alt="User" class="avatar shadow-sm" />
+    <span class="username fw-bold ms-2">{{ user.name }}</span>
+  </div>
+
+  <button class="btn btn-logout rounded-pill px-4 shadow-sm" (click)="logout()">
+    <i class="bi bi-box-arrow-right"></i> Log Out
+  </button>
+</div>
+
+<!-- If the user is logged out, show Login -->
+<ng-template #loggedOut>
+  <button class="btn btn-login rounded-pill px-4 shadow-lg animate-fade-in" (click)="login()">
+    <i class="bi bi-person-badge"></i> Log in
+  </button>
+</ng-template>
