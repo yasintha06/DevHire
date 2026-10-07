@@ -1,7 +1,8 @@
+import os
 from pymongo import MongoClient
 
 # Security key for JWT authentication
-SECRET_KEY = 'devhire_secret_2026'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-only-change-me')
 
 # MongoDB connection and database setup
 client = MongoClient("mongodb://localhost:27017/")
